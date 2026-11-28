@@ -1,0 +1,118 @@
+/* Presentation layer. The original document, content and interactions stay in index.html. */
+:root{--body:"Golos Text",system-ui,sans-serif}
+body{background:var(--paper);font-size:16px}
+.wrap{max-width:1232px;padding-inline:28px}
+.top,.top.scrolled{background:var(--header);border-color:var(--line)}
+.top .wrap{height:70px}
+.brand{font-family:var(--body);font-size:15px;letter-spacing:.01em}
+.brand i,.btn-main,.hello b,.badge.real,.steps li::before,.chat .who b,.bubble{color:var(--on-accent)}
+.btn{min-height:44px;justify-content:center;font-size:14px}
+.btn-main{box-shadow:none}
+.btn-ghost{border:1px solid var(--line)}
+.hero{min-width:0;gap:36px}
+.hero>div{min-width:0}
+.hero h1{font-size:clamp(39px,5.1vw,73px);line-height:1.02;text-wrap:balance}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:37ch}
+.hello{background:var(--surface);border:1px solid var(--line);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:470px;border-top:1px solid var(--line);padding-top:17px;font-size:13px}
+.facts span+span{border-inline-start:1px solid var(--line);padding-inline-start:13px}
+.facts b{font-size:24px}
+.fan{isolation:isolate;height:clamp(390px,39vw,550px)}
+.fan .phone:nth-child(1){--pw:clamp(143px,16vw,222px)}
+.fan .phone:nth-child(2),.fan .phone:nth-child(3){--pw:clamp(105px,11.7vw,166px)}
+.fan::before{inset:0;border-radius:inherit;z-index:-1}
+section.block{padding-block:68px;scroll-margin-top:70px}
+.block-head h2{font-size:clamp(33px,4.2vw,53px)}
+.block-head p{font-size:15px;line-height:1.6}
+.case,.case + .case{padding:28px;border:1px solid var(--line);margin-bottom:17px;background:var(--surface);border-radius:var(--r)}
+.case h3{font-size:clamp(23px,3vw,35px)}
+.case-text .open{margin:19px 16px 0 0;min-height:32px}
+.case-text .meta,.story li b,.quote cite,.browser .bar span,footer,.bubble-time{color:var(--ink-3)}
+.devices{min-width:0}
+.browser{width:min(460px,71vw);background:var(--surface)}
+.browser .bar i{background:var(--ink-3);width:6px;height:6px}
+.story li{grid-template-columns:105px 1fr}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0}
+.price li{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:12px;padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.price h3{font-size:clamp(22px,2.5vw,30px)}
+.price .sum{white-space:normal;padding-top:9px;border-top:1px solid var(--line)}
+.steps li{border:1px solid var(--line)}
+.final{background:var(--final);color:var(--final-ink);scroll-margin-top:85px}
+.final p,.final .eyebrow{color:var(--final-muted)!important}
+.final .btn-ghost{background:var(--final-alt);color:var(--final-ink);border-color:var(--final-line)}
+.chat{background:var(--surface)}
+.chat .who small{color:var(--online)}
+.toast{background:var(--final);color:var(--final-ink)}
+@media(min-width:960px){.hero{grid-template-columns:1fr .93fr;padding:64px 0 68px}}
+@media(min-width:900px){.case,.case:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}.case:nth-child(even) .devices{order:0}}
+@media(max-width:600px){
+  .wrap{padding-inline:20px}
+  .top .wrap{height:62px}
+  .hero{padding:30px 0 38px;gap:24px}
+  .hero h1{font-size:clamp(33px,10.2vw,46px);margin-top:16px}
+  .cta{margin-top:21px}
+  .facts{margin-top:24px;padding-top:13px}
+  .facts b{font-size:20px}
+  .fan{height:300px}
+  .fan .phone:nth-child(2){transform:translate(-115%,-44%) rotate(-8deg)}
+  .fan .phone:nth-child(3){transform:translate(15%,-44%) rotate(8deg)}
+  section.block{padding-block:44px}
+  .block-head{margin-bottom:22px}
+  .case,.case + .case{padding:16px;gap:22px}
+  .devices .phone:not(:only-child){--pw:93px;margin-left:-52px;margin-bottom:-7px}
+  .story li{grid-template-columns:1fr;gap:2px}
+  .price{grid-template-columns:1fr}
+  .price li{padding:20px}
+  .final{margin-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{
+  --paper:#f8f4eb;--surface:#fffdf7;--header:#f8f4ebf5;--ink:#142d45;--ink-2:#354f61;--ink-3:#4b606c;
+  --accent:#006b63;--on-accent:#fff;--soft:#e3ecde;--line:#cbd8cb;--online:#205e46;
+  --display:Georgia,"Times New Roman",serif;--r:25px;--final:#142d45;--final-ink:#fffdf7;
+  --final-muted:#dce7e3;--final-alt:#294858;--final-line:#597485;
+}
+.hero{
+  padding:37px 28px;
+  margin:22px 0 42px;
+  border-radius:34px;
+  border:1px solid #e6ded1;
+  background:linear-gradient(120deg,#fffaf1 12%,#f9f5eb 56%,#edf0e4 100%);
+}
+.hero h1{font-size:clamp(39px,4.65vw,67px);letter-spacing:-.048em;font-weight:700}
+.hero h1 em{display:block;font-style:italic;font-weight:400}
+.hero .lead{margin-top:19px}
+.hello{padding:5px 16px 5px 5px;background:var(--soft);font-weight:600}
+.hello img,.hello b{width:50px;height:50px}
+.btn{border-radius:999px}
+.btn-main:hover{background:#005e57}
+.hero .btn-main{box-shadow:0 8px 20px #006b6324}
+.fan{
+  border:1px solid #c9d8ca;
+  border-radius:46% 42% 25px 25px;
+  background:radial-gradient(ellipse at 50% 38%,#f0f5df,transparent 64%),linear-gradient(145deg,#e6edde,#cbded1);
+}
+.fan::before{inset:17px;border:1px solid #8fae9d;background:none}
+.fan .phone:nth-child(2){transform:translate(-114%,-43%) rotate(-8deg)}
+.fan .phone:nth-child(3){transform:translate(17%,-42%) rotate(7deg)}
+.facts{border-top:1px solid #d4dbce}
+.case:nth-child(even){background:#f0f3e8}
+.price li{border-top:3px solid #73aa96}
+.price li:nth-child(even){background:#edf2e8}
+.steps li{background:var(--soft)}
+@media(min-width:960px){.hero{grid-template-columns:1.05fr .95fr;padding:48px;gap:37px}.fan{height:clamp(390px,35vw,510px)}}
+@media(min-width:900px){.case:nth-child(even) .devices{order:2}}
+@media(max-width:600px){
+  .hero{margin:14px 0 15px;padding:22px 15px 18px;border-radius:25px}
+  .hero h1{font-size:clamp(33px,10vw,43px)}
+  .fan{height:298px;border-radius:45% 40% 17px 17px}
+  .fan::before{inset:10px}
+  .fan .phone:nth-child(2){transform:translate(-108%,-44%) rotate(-7deg)}
+  .fan .phone:nth-child(3){transform:translate(9%,-43%) rotate(7deg)}
+  .hero .cta .btn{padding-inline:15px}
+}
+
+@media (min-width: 761px) {
+  .price { align-items: start; }
+}

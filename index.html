@@ -150,6 +150,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 <link rel="stylesheet" href="publication.css">
+<link rel="stylesheet" href="variant.css">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32" type="image/x-icon">
 <link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
 </head>
@@ -228,7 +229,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   const niches = [...new Set(cases.map((c) => c.niche).filter(Boolean))];
   const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
   $('facts').innerHTML = [
-    cases.length ? `<span><b>${cases.length}</b>${word(cases.length, 'сайт', 'сайта', 'сайтов')} в работах</span>` : '',
+    cases.length ? `<span><b>${cases.length}</b>${word(cases.length, 'проект', 'проекта', 'проектов')} в портфолио</span>` : '',
     real ? `<span><b>${real}</b>${word(real, 'реальный заказ', 'реальных заказа', 'реальных заказов')}</span>` : '',
     niches.length ? `<span><b>${niches.length}</b>${word(niches.length, 'ниша', 'ниши', 'ниш')}</span>` : ''
   ].join('');
@@ -263,7 +264,11 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   const phone = (c, dur) => `<div class="phone" style="--dur:${dur}s"><div class="notch"></div><div class="screen">${c.mobile ? `<img src="${esc(c.mobile)}" alt="Сайт ${esc(c.title)} на телефоне" loading="lazy" data-shift>` : ''}</div></div>`;
   const fan = $('fan');
   const withShots = cases.filter((c) => c.mobile);
-  if (withShots.length) fan.innerHTML = withShots.slice(0, 3).map((c, i) => phone(c, 20 + i * 4)).join('');
+  if (withShots.length) fan.innerHTML = withShots.slice(0, 3).map((c, i) => {
+    const preview = c.mobile === 'assets/case-peretyazhka-omsk-ru-mobile.webp'
+      ? { ...c, mobile: 'assets/hero-peretyazhka-mobile.webp' } : c;
+    return phone(preview, 20 + i * 4);
+  }).join('');
   else { fan.classList.add('empty'); fan.textContent = 'Здесь появятся ваши работы: скажите Клоду «добавь в витрину сайт …»'; }
 
   const story = (c) => [['Задача', c.task], ['Что сделала', c.did], ['Результат', c.result]].filter(([, v]) => v).map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
