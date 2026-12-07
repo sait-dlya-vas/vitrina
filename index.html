@@ -153,13 +153,18 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 </style>
 <link rel="stylesheet" href="publication.css">
 <link rel="stylesheet" href="variant.css">
+<link rel="stylesheet" href="stage04.css">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32" type="image/x-icon">
 <link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><i id="brandInit"></i><span id="brandName"></span></a>
-  <a class="btn btn-main" href="#write">Написать</a>
+  <nav class="site-nav" aria-label="Разделы сайта">
+    <a href="#works">Работы</a>
+    <a href="#services">Цены</a>
+    <a class="btn btn-main" href="#write">Написать</a>
+  </nav>
 </div></header>
 
 <main class="wrap">
@@ -177,6 +182,9 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   <section class="block" id="works">
     <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Примеры сайтов</h2></div><p id="worksNote"></p></div>
     <div id="cases"></div>
+    <button class="btn btn-ghost more-toggle" id="more-toggle" type="button" aria-expanded="false" aria-controls="more-cases">Показать ещё 9 работ</button>
+    <div id="more-cases" hidden></div>
+    <button class="btn btn-ghost more-toggle" id="more-end" type="button" hidden>Свернуть дополнительные работы</button>
   </section>
 
   <section class="block" id="services">
@@ -227,6 +235,11 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   $('foot').textContent = `© ${new Date().getFullYear()} ${D.name}${D.city ? ', ' + D.city : ''}`;
 
   const cases = D.cases || [];
+  const firstTitles = ["Перетяжка руля в Омске – сайт мастера Дмитрия","Светлана Смирнова","Чайный дом — каталог и перенос дизайна на Tilda","Вера Ланская","Нейросети в деле","Шесть кранов"];
+  const primary = firstTitles.map(title => cases.find(project => project.title === title));
+  const secondary = cases.filter(project => !firstTitles.includes(project.title));
+  const optimized = {"assets/case-neiroseti-desktop.jpg":"assets/optimized/case-neiroseti-desktop.webp","assets/case-peretyazhka-omsk-ru-mobile.webp":"assets/optimized/case-peretyazhka-omsk-ru-mobile.webp","assets/case-sait-dlya-vas-github-io-kalendari-demo-mobile.webp":"assets/optimized/case-sait-dlya-vas-github-io-kalendari-demo-mobile.webp","assets/case-sait-dlya-vas-github-io-repetitor-demo-mobile.webp":"assets/optimized/case-sait-dlya-vas-github-io-repetitor-demo-mobile.webp","assets/case-sait-dlya-vas-github-io-shokolad-skazka-demo-mobile.webp":"assets/optimized/case-sait-dlya-vas-github-io-shokolad-skazka-demo-mobile.webp","assets/case-sait-dlya-vas-github-io-svetlana-smirnova-mobile.webp":"assets/optimized/case-sait-dlya-vas-github-io-svetlana-smirnova-mobile.webp","assets/case-sait-dlya-vas-github-io-vedushchaya-demo-mobile.webp":"assets/optimized/case-sait-dlya-vas-github-io-vedushchaya-demo-mobile.webp","assets/case-six-taps-desktop.jpg":"assets/optimized/case-six-taps-desktop.webp","assets/hero-peretyazhka-mobile.webp":"assets/optimized/hero-peretyazhka-mobile.webp"};
+  const imageURL = file => esc(optimized[file] || file);
   const real = cases.filter((c) => c.kind === 'real').length;
   const niches = [...new Set(cases.map((c) => c.niche).filter(Boolean))];
   const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
@@ -263,7 +276,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   });
 
   // живой телефон
-  const phone = (c, dur) => `<div class="phone" style="--dur:${dur}s"><div class="notch"></div><div class="screen">${c.mobile ? `<img src="${esc(c.mobile)}" alt="${esc(c.imageLabel ? c.imageLabel + ' на телефоне' : 'Сайт ' + c.title + ' на телефоне')}" loading="lazy" data-shift>` : ''}</div></div>`;
+  const phone = (c, dur) => `<div class="phone" style="--dur:${dur}s"><div class="notch"></div><div class="screen">${c.mobile ? `<img src="${imageURL(c.mobile)}" alt="${esc(c.imageLabel ? c.imageLabel + ' на телефоне' : 'Сайт ' + c.title + ' на телефоне')}" loading="lazy" data-shift>` : ''}</div></div>`;
   const fan = $('fan');
   const withShots = cases.filter((c) => c.mobile);
   if (withShots.length) fan.innerHTML = withShots.slice(0, 3).map((c, i) => {
@@ -274,10 +287,10 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   else { fan.classList.add('empty'); fan.textContent = 'Здесь появятся ваши работы: скажите Клоду «добавь в витрину сайт …»'; }
 
   const story = (c) => [['Задача', c.task], ['Что сделала', c.did], ['Результат', c.result]].filter(([, v]) => v).map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
-  $('cases').innerHTML = cases.map((c, i) => `
+  const renderCase = (c, i) => `
     <article class="case reveal"${c.evidence ? ' id="tea-house-case"' : ''}>
       <div class="devices${c.desktop ? '' : ' solo'}">
-        ${c.desktop ? `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.imageLabel || (c.url || '').replace(/^https?:\/\//, ''))}</span></div><img src="${esc(c.desktop)}" alt="${esc(c.imageLabel || 'Сайт ' + c.title)}" loading="lazy"></div>` : ''}
+        ${c.desktop ? `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.imageLabel || (c.url || '').replace(/^https?:\/\//, ''))}</span></div><img src="${imageURL(c.desktop)}" alt="${esc(c.imageLabel || 'Сайт ' + c.title)}" loading="lazy"></div>` : ''}
         ${c.mobile ? phone(c, 18 + (i % 3) * 3) : ''}
       </div>
       <div class="case-text">
@@ -290,7 +303,35 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
         ${c.url ? `<a class="open" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.linkLabel || 'Открыть сайт')} →</a>` : ''}
         ${c.video ? `<a class="open" href="${esc(c.video)}" target="_blank" rel="noopener">${esc(c.videoLabel || 'Смотреть видео · 36 с')} →</a>` : ''}
       </div>
-    </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
+    </article>`;
+  $('cases').innerHTML = primary.map(renderCase).join('');
+  const moreToggle = $('more-toggle');
+  const moreCases = $('more-cases');
+  const moreEnd = $('more-end');
+  const moreLabel = 'Показать ещё ' + secondary.length + ' работ';
+  moreToggle.textContent = moreLabel;
+  const closeMore = () => {
+    moreCases.querySelectorAll('.phone,.reveal').forEach(element => io.unobserve(element));
+    moreCases.replaceChildren();
+    moreCases.hidden = true;
+    moreEnd.hidden = true;
+    moreToggle.setAttribute('aria-expanded', 'false');
+    moreToggle.textContent = moreLabel;
+    moreToggle.focus();
+  };
+  moreToggle.addEventListener('click', () => {
+    if (moreToggle.getAttribute('aria-expanded') === 'true') {
+      closeMore();
+      return;
+    }
+    moreCases.innerHTML = secondary.map(renderCase).join('');
+    moreCases.hidden = false;
+    moreEnd.hidden = false;
+    moreToggle.setAttribute('aria-expanded', 'true');
+    moreToggle.textContent = 'Свернуть ещё ' + secondary.length + ' работ';
+    observeCards(moreCases);
+  });
+  moreEnd.addEventListener('click', closeMore);
 
   $('price').innerHTML = (D.services || []).map((s) => `<li><h3>${esc(s.title)}</h3><p>${(s.desc || '').split('\n\n').map(esc).join('<br><br>')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
   $('steps').innerHTML = (D.steps || [
@@ -302,12 +343,19 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 
   // сдвиг прокрутки внутри телефона = высота скриншота минус экран
   const fit = (img) => { const s = img.parentElement; const h = img.getBoundingClientRect().height, sh = s.getBoundingClientRect().height; if (h > sh) img.style.setProperty('--shift', `${-((h - sh) / h) * 100}%`); };
-  document.querySelectorAll('[data-shift]').forEach((img) => { if (img.complete) fit(img); else img.addEventListener('load', () => fit(img)); });
+
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.target.classList.contains('phone')) e.target.classList.toggle('live', e.isIntersecting);
     else if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .15 });
-  document.querySelectorAll('.phone,.reveal').forEach((el) => io.observe(el));
+  const observeCards = (root) => {
+    root.querySelectorAll('[data-shift]').forEach(img => {
+      if (img.complete) fit(img);
+      else img.addEventListener('load', () => fit(img), {once:true});
+    });
+    root.querySelectorAll('.phone,.reveal').forEach(el => io.observe(el));
+  };
+  observeCards(document);
   addEventListener('scroll', () => document.querySelector('.top').classList.toggle('scrolled', scrollY > 8), { passive: true });
 })();
 </script>
