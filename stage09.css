@@ -1,0 +1,12 @@
+.demo-note { margin: 14px 0 0; max-width: 46ch; font-size: 15px; color: var(--ink-2); }
+.max-note { margin-block: 10px 0; font-size: 14px; color: var(--ink-3); }
+.faq-list { display: grid; gap: 10px; }
+.faq-list details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.faq-list summary { min-height: 44px; padding: 12px 18px; cursor: pointer; font-weight: 600; }
+.faq-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+.faq-list p { max-width: 76ch; margin: 0; padding: 0 18px 14px; overflow-wrap: anywhere; }
+.hero h1 { font-size: clamp(36px, 4.1vw, 61px); }
+@media (max-width: 540px) {
+  .hero h1 { font-size: clamp(31px, 8.5vw, 40px); }
+  footer > span { overflow-wrap: anywhere; }
+}
